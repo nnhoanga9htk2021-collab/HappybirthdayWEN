@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday - Luxury Pink Tulip Garden</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="screen-lock">
+      <div class="lock-card">
+        <h1>Enter tha password</h1>
+        <p>The day you said 'yes'</p>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="pwInput"
+            class="pw-input"
+            placeholder="DDMMYYYY..."
+          />
+          <button class="toggle-pw" onclick="togglePw()">👁️</button>
+        </div>
+        <button class="ok-btn" onclick="checkPw()">OK</button>
+        <div id="errMsg" class="error-msg">stupid piggggg!</div>
+      </div>
+    </div>
+
+    <div id="screen-main">
+      <h1 class="main-title">✨ Happy Birthday WEN✨</h1>
+
+      <div class="text-bubble bubble-1">Happy birth day baobao ❤️</div>
+      <div class="text-bubble bubble-2">Happy ever after ✨</div>
+      <div class="text-bubble bubble-3">
+        May all your dreams and aspirations come true 💖
+      </div>
+      <div class="text-bubble bubble-4">I love you ❤️</div>
+      <div class="text-bubble bubble-5">Anh yeu em ❤️</div>
+
+      <div class="fireflies-container">
+        <div class="fly"></div>
+        <div class="fly"></div>
+        <div class="fly"></div>
+        <div class="fly"></div>
+        <div class="fly"></div>
+        <div class="fly"></div>
+      </div>
+
+      <div class="roses-container">
+        <svg
+          width="650"
+          height="520"
+          viewBox="0 0 500 420"
+          xmlns="http://www.w3.org/2000/svg"
+          class="growing-garden"
+        >
+          <defs>
+            <linearGradient id="leafGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#011813" stop-opacity="0.95" />
+              <stop offset="60%" stop-color="#064236" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#117562" stop-opacity="0.95" />
+            </linearGradient>
+
+            <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#042d25" />
+              <stop offset="50%" stop-color="#0d5446" />
+              <stop offset="100%" stop-color="#042d25" />
+            </linearGradient>
+
+            <linearGradient id="petalGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#c6164e" stop-opacity="0.95" />
+              <stop offset="70%" stop-color="#ff4d85" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#ffa3c4" stop-opacity="0.95" />
+            </linearGradient>
+
+            <linearGradient id="pistilGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#d48806" />
+              <stop offset="100%" stop-color="#ffeb3b" />
+            </linearGradient>
+          </defs>
+
+          <g class="grass-back" fill="#01362c" opacity="0.7">
+            <path d="M 80 420 Q 90 300 100 200 Q 100 300 90 420 Z" />
+            <path d="M 120 420 Q 140 280 160 180 Q 140 300 130 420 Z" />
+            <path d="M 380 420 Q 360 280 340 190 Q 360 300 370 420 Z" />
+            <path d="M 420 420 Q 400 300 380 220 Q 400 320 410 420 Z" />
+          </g>
+
+          <g class="grass-front" fill="#055e4d">
+            <path d="M 150 420 Q 170 350 190 310 Q 180 370 160 420 Z" />
+            <path d="M 220 420 Q 235 340 250 290 Q 235 360 225 420 Z" />
+            <path d="M 310 420 Q 330 350 350 310 Q 330 370 320 420 Z" />
+            <path d="M 100 420 Q 110 370 120 350 Q 110 390 105 420 Z" />
+          </g>
+
+          <g class="sway-group">
+            <g fill="url(#stemGrad)">
+              <path
+                d="M 247 420 Q 248 260 248 120 L 252 120 Q 252 260 253 420 Z"
+                class="stem-path stem-c"
+              />
+              <path
+                d="M 248 350 Q 219 280 168 193 L 172 187 Q 223 275 252 350 Z"
+                class="stem-path stem-l"
+              />
+              <path
+                d="M 252 350 Q 281 280 332 203 L 328 197 Q 277 275 248 350 Z"
+                class="stem-path stem-r"
+              />
+              <path
+                d="M 248 390 Q 190 350 138 273 L 142 267 Q 192 340 252 390 Z"
+                class="stem-path"
+              />
+              <path
+                d="M 252 390 Q 310 350 362 278 L 358 272 Q 308 340 248 390 Z"
+                class="stem-path"
+              />
+              <path
+                d="M 249 320 Q 230 260 220 205 L 224 203 Q 234 260 251 320 Z"
+                class="stem-path"
+              />
+            </g>
+
+            <g fill="url(#leafGrad)" class="all-leaves">
+              <path d="M 250 370 Q 180 340 170 280 Q 215 305 250 370" />
+              <path d="M 250 370 Q 320 340 330 280 Q 285 305 250 370" />
+
+              <path d="M 250 310 Q 190 280 185 220 Q 225 245 250 310" />
+              <path d="M 250 310 Q 310 280 315 220 Q 275 245 250 310" />
+
+              <path d="M 250 240 Q 200 205 205 160 Q 230 180 250 240" />
+              <path d="M 250 240 Q 300 205 295 160 Q 270 180 250 240" />
+            </g>
+
+            <g class="all-flowers">
+              <g class="fl-group fl-c-top">
+                <path
+                  d="M 250 120 C 205 100, 200 55, 250 60 C 300 55, 295 100, 250 120"
+                  fill="url(#petalGrad)"
+                />
+                <ellipse
+                  cx="250"
+                  cy="82"
+                  rx="24"
+                  ry="9"
+                  fill="url(#pistilGrad)"
+                />
+                <ellipse
+                  cx="250"
+                  cy="82"
+                  rx="16"
+                  ry="4"
+                  fill="#ffffff"
+                  opacity="0.8"
+                />
+                <path
+                  d="M 250 120 C 195 115, 185 75, 215 70 C 238 95, 245 110, 250 120"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 250 120 C 305 115, 315 75, 285 70 C 262 95, 255 110, 250 120"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 250 120 C 210 132, 215 88, 250 82 C 285 88, 290 132, 250 120"
+                  fill="url(#petalGrad)"
+                  opacity="0.96"
+                />
+              </g>
+
+              <g class="fl-group fl-l-top">
+                <path
+                  d="M 170 190 C 135 172, 130 135, 170 140 C 210 135, 205 172, 170 190"
+                  fill="url(#petalGrad)"
+                />
+                <ellipse
+                  cx="170"
+                  cy="158"
+                  rx="18"
+                  ry="7"
+                  fill="url(#pistilGrad)"
+                />
+                <path
+                  d="M 170 190 C 125 185, 115 152, 142 148 C 160 170, 165 180, 170 190"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 170 190 C 215 185, 225 152, 198 148 C 180 170, 175 180, 170 190"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 170 190 C 138 198, 142 163, 170 158 C 198 163, 202 198, 170 190"
+                  fill="url(#petalGrad)"
+                  opacity="0.96"
+                />
+              </g>
+
+              <g class="fl-group fl-r-top">
+                <path
+                  d="M 330 200 C 295 182, 290 145, 330 150 C 370 150, 365 182, 330 200"
+                  fill="url(#petalGrad)"
+                />
+                <ellipse
+                  cx="330"
+                  cy="168"
+                  rx="18"
+                  ry="7"
+                  fill="url(#pistilGrad)"
+                />
+                <path
+                  d="M 330 200 C 285 195, 275 162, 302 158 C 320 180, 325 190, 330 200"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 330 200 C 375 195, 385 162, 358 158 C 340 180, 335 190, 330 200"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 330 200 C 298 208, 302 173, 330 168 C 358 173, 362 208, 330 200"
+                  fill="url(#petalGrad)"
+                  opacity="0.96"
+                />
+              </g>
+
+              <g
+                class="fl-group fl-l-low"
+                transform="scale(0.85)"
+                style="transform-origin: 140px 270px"
+              >
+                <path
+                  d="M 140 270 C 110 255, 105 220, 140 224 C 175 220, 170 255, 140 270"
+                  fill="url(#petalGrad)"
+                />
+                <ellipse
+                  cx="140"
+                  cy="240"
+                  rx="15"
+                  ry="6"
+                  fill="url(#pistilGrad)"
+                />
+                <path
+                  d="M 140 270 C 100 265, 92 235, 115 230 C 130 250, 135 260, 140 270"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 140 270 C 180 265, 188 235, 165 230 C 150 250, 145 260, 140 270"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 140 270 C 112 276, 115 245, 140 240 C 165 245, 168 276, 140 270"
+                  fill="url(#petalGrad)"
+                  opacity="0.96"
+                />
+              </g>
+
+              <g
+                class="fl-group fl-r-low"
+                transform="scale(0.85)"
+                style="transform-origin: 360px 275px"
+              >
+                <path
+                  d="M 360 275 C 330 260, 325 225, 360 229 C 395 225, 390 260, 360 275"
+                  fill="url(#petalGrad)"
+                />
+                <ellipse
+                  cx="360"
+                  cy="245"
+                  rx="15"
+                  ry="6"
+                  fill="url(#pistilGrad)"
+                />
+                <path
+                  d="M 360 275 C 320 270, 312 240, 335 235 C 350 255, 355 265, 360 275"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 360 275 C 400 270, 408 240, 385 235 C 370 255, 365 265, 360 275"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 360 275 C 332 281, 335 250, 360 245 nudge C 385 245, 388 281, 360 275"
+                  fill="url(#petalGrad)"
+                  opacity="0.96"
+                />
+              </g>
+
+              <g
+                class="fl-group fl-c-low"
+                transform="scale(0.8)"
+                style="transform-origin: 220px 205px"
+              >
+                <path
+                  d="M 220 205 C 190 190, 185 155, 220 159 C 255 155, 250 190, 220 205"
+                  fill="url(#petalGrad)"
+                />
+                <ellipse
+                  cx="220"
+                  cy="175"
+                  rx="15"
+                  ry="6"
+                  fill="url(#pistilGrad)"
+                />
+                <path
+                  d="M 220 205 C 180 200, 172 170, 195 165 C 210 185, 215 195, 220 205"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 220 205 C 260 200, 268 170, 245 165 C 230 185, 225 195, 220 205"
+                  fill="url(#petalGrad)"
+                />
+                <path
+                  d="M 220 205 C 192 211, 195 180, 220 175 C 245 180, 248 211, 220 205"
+                  fill="url(#petalGrad)"
+                  opacity="0.96"
+                />
+              </g>
+            </g>
+          </g>
+          <g class="grass-front" fill="#064a3d">
+            <path d="M 160 420 Q 180 340 200 300 Q 185 360 175 420" />
+            <path d="M 220 420 Q 240 330 265 290 Q 245 355 235 420" />
+            <path d="M 290 420 Q 310 340 335 300 Q 315 360 305 420" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

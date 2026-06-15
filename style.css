@@ -1,0 +1,564 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #120207;
+}
+
+#screen-lock {
+  min-height: 100vh;
+  background: #1c040c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#screen-main {
+  min-height: 100vh;
+  /* NỀN GRADIENT HỒNG TÍM VÀ HỒNG DÂU ĐÊM HUYỀN ẢO PHÁT SÁNG */
+  background: radial-gradient(
+    circle at 50% 45%,
+    #4a1525 0%,
+    #220510 75%,
+    #0d0004 100%
+  );
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* KHUNG MẬT KHẨU */
+.lock-card {
+  background: rgba(46, 10, 20, 0.85);
+  border: 1px solid rgba(202, 28, 83, 0.4);
+  border-radius: 16px;
+  padding: 44px 52px;
+  text-align: center;
+  z-index: 100;
+  min-width: 320px;
+  box-shadow: 0 0 30px rgba(202, 28, 83, 0.25);
+}
+
+.lock-card h1 {
+  color: #fff;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.lock-card p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.input-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.pw-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(202, 28, 83, 0.6);
+  border-radius: 8px;
+  padding: 10px 42px 10px 16px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 163, 196, 0.7);
+}
+
+.ok-btn {
+  background: #fff;
+  color: #2e0a14;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 48px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error-msg {
+  color: #ff8fa0;
+  font-size: 13px;
+  margin-top: 10px;
+  display: none;
+}
+
+/* HIỆU ỨNG TIM RƠI */
+.heart-rain {
+  position: absolute;
+  top: -40px;
+  pointer-events: none;
+  animation: rainFall linear forwards;
+}
+@keyframes rainFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+/* ĐOM ĐÓM LẤP LÁNH NỀN SAU */
+.fireflies-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #fffb96;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px 4px #ffeb3b,
+    0 0 20px 8px rgba(255, 235, 59, 0.35);
+  opacity: 0;
+}
+
+#screen-main.active .fly {
+  animation: flyAround 12s infinite ease-in-out;
+}
+.fly:nth-child(1) {
+  top: 25%;
+  left: 15%;
+  animation-delay: 1s;
+}
+.fly:nth-child(2) {
+  top: 15%;
+  left: 52%;
+  animation-delay: 3s;
+  animation-duration: 14s;
+}
+.fly:nth-child(3) {
+  top: 40%;
+  left: 80%;
+  animation-delay: 0s;
+  animation-duration: 11s;
+}
+.fly:nth-child(4) {
+  top: 65%;
+  left: 20%;
+  animation-delay: 4.5s;
+}
+.fly:nth-child(5) {
+  top: 28%;
+  left: 85%;
+  animation-delay: 2s;
+  animation-duration: 13s;
+}
+.fly:nth-child(6) {
+  top: 48%;
+  left: 40%;
+  animation-delay: 3.5s;
+}
+
+@keyframes flyAround {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(35px, -55px) scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-15px, -110px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* TIÊU ĐỀ */
+.main-title {
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  z-index: 10;
+  text-shadow:
+    0 0 15px #ff4d85,
+    0 0 35px #ff4d85;
+}
+
+.roses-container {
+  z-index: 10;
+}
+
+/* BONG BÓNG THOẠI PHÁT SÁNG */
+.text-bubble {
+  position: absolute;
+  padding: 8px 18px;
+  background: rgba(26, 4, 11, 0.65);
+  border: 1.5px solid #ff4d85;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: bold;
+  opacity: 0;
+  box-shadow:
+    0 0 15px rgba(255, 77, 133, 0.5),
+    inset 0 0 5px rgba(255, 77, 133, 0.3);
+  z-index: 5;
+}
+
+.bubble-1 {
+  top: 12%;
+  left: 8%;
+}
+.bubble-2 {
+  top: 48%;
+  left: 4%;
+}
+.bubble-3 {
+  top: 18%;
+  right: 10%;
+}
+.bubble-4 {
+  top: 52%;
+  right: 6%;
+}
+.bubble-5 {
+  bottom: 12%;
+  left: 36%;
+}
+
+#screen-main.active .text-bubble {
+  animation: bubbleFadeIn 1.5s ease-out forwards;
+}
+.bubble-1 {
+  animation-delay: 2.8s;
+}
+.bubble-2 {
+  animation-delay: 3.6s;
+}
+.bubble-3 {
+  animation-delay: 3.2s;
+}
+.bubble-4 {
+  animation-delay: 4s;
+}
+.bubble-5 {
+  animation-delay: 4.4s;
+}
+
+@keyframes bubbleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* HIỆU ỨNG MỌC THÂN CÂY VÀ CÁC NHÁNH */
+.stem-path {
+  transform: scaleY(0);
+  transform-origin: 250px 420px;
+}
+#screen-main.active .stem-path {
+  animation: growStem 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.stem-c {
+  animation-delay: 0.1s;
+}
+.stem-l {
+  animation-delay: 0.3s;
+}
+.stem-r {
+  animation-delay: 0.5s;
+}
+
+@keyframes growStem {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* HIỆU ỨNG POP-UP BUNG CỦA LÁ */
+.all-leaves path {
+  transform: scale(0);
+  transform-origin: 250px 380px;
+}
+#screen-main.active .all-leaves path {
+  animation: popElement 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
+}
+.all-leaves path:nth-child(1),
+.all-leaves path:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.all-leaves path:nth-child(3),
+.all-leaves path:nth-child(4) {
+  animation-delay: 1.2s;
+}
+.all-leaves path:nth-child(5),
+.all-leaves path:nth-child(6) {
+  animation-delay: 1.6s;
+}
+
+/* HOẠT ẢNH BUNG CÁNH CỦA CẢ 6 ĐÓA TULIP */
+.fl-group path,
+.fl-group ellipse {
+  transform: scale(0);
+}
+#screen-main.active .fl-group path,
+#screen-main.active .fl-group ellipse {
+  animation: popElement 1.6s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+}
+#screen-main.active .fl-c-top path,
+#screen-main.active .fl-c-top ellipse {
+  transform-origin: 250px 120px;
+  animation-delay: 1.4s;
+}
+#screen-main.active .fl-l-top path,
+#screen-main.active .fl-l-top ellipse {
+  transform-origin: 170px 190px;
+  animation-delay: 1.7s;
+}
+#screen-main.active .fl-r-top path,
+#screen-main.active .fl-r-top ellipse {
+  transform-origin: 330px 200px;
+  animation-delay: 2s;
+}
+#screen-main.active .fl-l-low path,
+#screen-main.active .fl-l-low ellipse {
+  transform-origin: 140px 270px;
+  animation-delay: 2.3s;
+}
+#screen-main.active .fl-r-low path,
+#screen-main.active .fl-r-low ellipse {
+  transform-origin: 360px 275px;
+  animation-delay: 2.5s;
+}
+#screen-main.active .fl-c-low path,
+#screen-main.active .fl-c-low ellipse {
+  transform-origin: 220px 205px;
+  animation-delay: 2.2s;
+}
+
+/* HIỆU ỨNG THỦY TINH & NEON DROP-SHADOW PHÁT SÁNG TOÀN KHÓM HOA */
+#screen-main.active .growing-garden {
+  animation: glowGarden 4s ease-in-out infinite alternate;
+}
+@keyframes popElement {
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes glowGarden {
+  from {
+    filter: drop-shadow(0 0 8px rgba(255, 77, 133, 0.45))
+      drop-shadow(0 0 3px rgba(17, 117, 98, 0.15));
+  }
+  to {
+    filter: drop-shadow(0 0 30px rgba(255, 77, 133, 0.95))
+      drop-shadow(0 0 15px rgba(17, 117, 98, 0.4));
+  }
+}
+
+/* ==========================================================
+   === HIỆU ỨNG ĐUNG ĐƯA ĐỒNG BỘ TOÀN BỘ THÂN - LÁ - HOA ===
+   ========================================================== */
+.sway-group {
+  transform-origin: 250px 420px; /* Neo chặt gốc đáy của cụm cây làm tâm */
+}
+#screen-main.active .sway-group {
+  /* Khóa đồng bộ tất cả hoa, nhánh cành và lá đung đưa chung tần số mượt mà */
+  animation: swayWind 5s ease-in-out infinite alternate;
+  animation-delay: 2.6s;
+}
+
+@keyframes swayWind {
+  0% {
+    transform: rotate(-2.5deg) skewX(-1deg);
+  }
+  100% {
+    transform: rotate(2.5deg) skewX(1deg);
+  }
+}
+/* Thêm hiệu ứng cho cỏ đung đưa nhẹ nhàng cùng khóm hoa */
+.grass-back path,
+.grass-front path {
+  transform-origin: bottom center;
+  animation: grassSway 4s ease-in-out infinite alternate;
+}
+
+.grass-back path {
+  animation-delay: 0.5s;
+}
+.grass-front path {
+  animation-delay: 0.8s;
+}
+
+@keyframes grassSway {
+  0% {
+    transform: rotate(-1deg);
+  }
+  100% {
+    transform: rotate(1deg);
+  }
+}
+
+/* Điều chỉnh lá cây để bớt dày, thanh thoát hơn như trong ảnh */
+.all-leaves path {
+  opacity: 0.9;
+  /* Giảm bớt kích thước lá để nhường chỗ cho cỏ */
+  transform: scale(0.85);
+  transform-origin: 250px 380px;
+}
+/* 1. Tăng cường hiệu ứng phát sáng cho khóm hoa (Neon Glow) */
+#screen-main.active .growing-garden {
+  /* Tăng drop-shadow lên gấp đôi để tạo vầng sáng rực rỡ quanh khóm hoa */
+  animation: glowGarden 3s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 20px rgba(255, 77, 133, 0.8))
+    drop-shadow(0 0 40px rgba(255, 77, 133, 0.5));
+}
+
+@keyframes glowGarden {
+  from {
+    filter: drop-shadow(0 0 15px rgba(255, 77, 133, 0.6))
+      drop-shadow(0 0 30px rgba(255, 77, 133, 0.3));
+  }
+  to {
+    filter: drop-shadow(0 0 35px rgba(255, 77, 133, 1))
+      drop-shadow(0 0 60px rgba(255, 77, 133, 0.7));
+  }
+}
+
+/* 2. Làm nền rực rỡ hơn với các đốm sáng li ti (Fireflies) */
+.fly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffccdd; /* Màu hồng nhạt rực rỡ */
+  border-radius: 50%;
+  box-shadow:
+    0 0 15px 5px #ff4d85,
+    0 0 25px 10px rgba(255, 77, 133, 0.4);
+  opacity: 0;
+  animation: flyAround 8s infinite ease-in-out;
+}
+
+/* 3. Thêm màu sắc lung linh cho chữ tiêu đề */
+.main-title {
+  color: #fff;
+  font-size: 40px;
+  text-shadow:
+    0 0 10px #fff,
+    0 0 20px #ff4d85,
+    0 0 40px #ff4d85,
+    0 0 80px #ff4d85;
+  background: linear-gradient(90deg, #ff4d85, #ff99cc, #ff4d85);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: titlePulse 2s infinite alternate;
+}
+
+@keyframes titlePulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+#screen-lock {
+  background: radial-gradient(circle, #4a0e20 0%, #120207 100%);
+  /* Thêm viền sáng cho ô nhập liệu */
+  border-image: linear-gradient(to right, #ff4d85, #ffccdd) 1;
+}
+
+.lock-card {
+  box-shadow: 0 0 50px rgba(255, 77, 133, 0.4);
+  border: 1px solid #ff4d85;
+}
+/* Tăng kích thước và độ tỏa sáng của các đốm lấp lánh */
+.fly {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ffccdd;
+  border-radius: 50%;
+  /* Tạo quầng sáng Neon rực rỡ */
+  box-shadow:
+    0 0 20px 8px #ff4d85,
+    0 0 30px 12px rgba(255, 77, 133, 0.6);
+  opacity: 0;
+  animation: flyAround 6s infinite ease-in-out;
+}
+
+/* Hiệu ứng mưa tim rơi xuống */
+.heart {
+  position: absolute;
+  color: #ff4d85;
+  font-size: 20px;
+  top: -50px;
+  /* Giúp tim lung linh hơn khi rơi */
+  filter: drop-shadow(0 0 5px #ff4d85);
+  animation: heartRain linear forwards;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@keyframes heartRain {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+/* Điều chỉnh keyframes để tim rơi ra khỏi màn hình hoàn toàn */
+@keyframes heartRain {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1; /* Vẫn hiển thị cho đến khi gần chạm đáy */
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg); /* 105vh giúp tim rơi hẳn ra ngoài đáy màn hình */
+    opacity: 0; /* Biến mất sau khi rơi xong */
+  }
+}
